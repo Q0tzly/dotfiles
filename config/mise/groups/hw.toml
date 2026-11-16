@@ -13,4 +13,6 @@
 rust = "latest"
 "github:dalance/veryl" = "0.22.1"
 "github:zachjs/sv2v" = "0.0.13"
+# Private repo: the github backend needs a token (GITHUB_TOKEN or `gh auth login`).
+"github:grus-systems/grus-eda-private" = "0.1.56"
 just = "latest"
