@@ -120,7 +120,7 @@ mise-group disable lang          # disable, and remove only that group's tools
 
 - Which groups are enabled is determined by the symlinks in `~/.config/mise/conf.d/<name>.toml` (pointing at the group definitions), so each machine can choose its own combination
 - `disable` never removes a tool that another enabled configuration also lists. `mise prune` is not used
-- Groups: `lang` `rust-tools` `ai` `cloud` `container` (colima/lima are mac-only) `hw` `wasm` `media` `misc` `compute` (access to borrowed compute, e.g. the Colab CLI)
+- Groups: `lang` `rust-tools` `ai` `cloud` `container` (colima/lima are mac-only) `hw` `wasm` `media` `misc` `compute` (access to borrowed compute, e.g. the Colab CLI) `verify` (formal verification, z3)
 - `hw` is for GrusArch. Versions are pinned to verified ones and do not move on automatic upgrades (bump them by hand). Things mise cannot reproduce or that are too large (oss-cad-suite, the xPack RISC-V GCC, LibreLane, the fusesoc venv, sky130, KLayout.app) are installed manually under `~/.local/opt` etc.; their versions are noted at the top of `hw.toml`
 
 ## When Rust target/ gets heavy

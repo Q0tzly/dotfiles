@@ -1,0 +1,5 @@
+# Formal verification tools (SMT solvers etc.), used by rige's static contract proofs.
+# z3 is not in the mise registry, so use the github backend. Pinned: "latest" resolves to
+# the unrelated z3-5.x tags (Java release), whose jar is picked instead of the binary.
+[tools]
+"github:Z3Prover/z3" = { version = "z3-4.16.0", asset_pattern = "z3-*-arm64-osx-*.zip" }
