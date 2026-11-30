@@ -46,6 +46,16 @@ Claude Code・Codex・Muse が全セッションで読み込む個人指示（do
 - 広範な調査だけサブエージェント（Claude Code の Explore など）に任せる。
 - 並列化できるツール呼び出しは同じメッセージ内でまとめて呼ぶ。
 
+## kurena
+
+`.kurena/` のあるリポジトリでは、実装タスクを直接コーディングせず kurena の spec フローで回す（`kurena` は mise でインストール済み）。
+
+1. `kurena new <slug>` → `kurena/tasks/<slug>/spec/{goal,acceptance}.md` を書く
+2. `kurena push <slug> --detach`（パイプラインが plan→implement→verify→review を自動で回し、判断カードで止まる）
+3. `kurena wait <slug>` → `kurena show <slug>` でカードを確認 → `kurena approve` / `reject --memo`
+
+詳細は `kurena help`。`--repo <path>` で対象リポジトリを明示できる。
+
 ## タスクの順序（許可待ちで止まらない）
 
 着手前にタスクを「許可不要」「許可必要」の 2 群に分け、許可不要のものから片付ける。
