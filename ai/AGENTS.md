@@ -71,9 +71,9 @@ Claude Code・Codex・Muse が全セッションで読み込む個人指示（do
 
 ## レビュー
 
-- 設計 doc と、大きめの変更をマージする前は、別系統のモデルに読み取り専用でレビューさせる。Claude なら Codex、Codex なら Opus。
-  - Codex: `codex exec -s read-only -o <出力ファイル> "<依頼>" < /dev/null`
-  - Opus: Claude Code ならサブエージェント（model: opus）。それ以外は `claude -p --model opus --permission-mode plan "<依頼>"`
+- 設計 doc と、大きめの変更をマージする前は、Devin の SWE 系モデルに読み取り専用でレビューさせる。
+  - CLI からは `devin -p "<依頼>" --model swe-2-1-high --respect-workspace-trust false > <出力ファイル> 2>&1` を使う。
+  - Devin セッション内では read-only subagent でもよい。
 - 依頼には対象・観点・「ファイルを変更しない」・出力形式（重要度付き、該当箇所と修正案）を書く。
 - 指摘は鵜呑みにせず仕分けて反映し、そのコミットにレビュアーを `Reviewed-By` で入れる。
 
